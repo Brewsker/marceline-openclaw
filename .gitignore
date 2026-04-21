@@ -1,0 +1,25 @@
+# Environment files — never commit real credentials
+.env
+.env.*
+*.env
+!.env.example
+
+# Credential and key files
+*.key
+*.pem
+*.token
+*.secret
+
+# macOS / Windows noise
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# OpenClaw runtime state (if it ever writes here)
+# state/* contents are intentionally untracked
+# Remove the lines below if you want to commit state data
+# state/*
+# !state/.gitkeep

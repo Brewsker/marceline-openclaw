@@ -1,0 +1,89 @@
+// OpenClaw configuration for marceline-openclaw
+// -----------------------------------------------
+// Copy to: ~/.openclaw/openclaw.json
+// Format: JSON5 (comments and trailing commas are fine)
+// Docs:   https://docs.openclaw.ai/gateway/configuration-reference
+
+{
+  // --- Agent -------------------------------------------------------------------
+  agents: {
+    defaults: {
+      // Point OpenClaw at this repo as the workspace.
+      // AGENTS.md, IDENTITY.md, SOUL.md, USER.md, MEMORY.md are auto-injected
+      // from this directory into every system prompt.
+      workspace: "/opt/marceline-openclaw",
+
+      // We manage our own bootstrap files — skip auto-creation.
+      skipBootstrap: true,
+
+      // Primary model. Use strong external model for chat quality.
+      // Run: openclaw onboard to set your API key, or set via env / .env
+      model: {
+        primary: "anthropic/claude-opus-4-6",
+        // fallbacks: ["openai/gpt-5.4"],
+      },
+
+      // Update to your local timezone.
+      userTimezone: "Europe/London",
+
+      // Stream partial responses in Telegram (shows typing progress).
+      // Set to "off" if you prefer clean final messages only.
+    },
+
+    list: [
+      {
+        id: "main",
+        default: true,
+        name: "Marceline",
+        identity: {
+          name: "Marceline",
+          emoji: "🎸",
+        },
+      },
+    ],
+  },
+
+  // --- Telegram ----------------------------------------------------------------
+  channels: {
+    telegram: {
+      enabled: true,
+
+      // Set via env TELEGRAM_BOT_TOKEN or replace the substitution below.
+      botToken: "${TELEGRAM_BOT_TOKEN}",
+
+      // "allowlist" = only explicitly listed user IDs can DM.
+      // Safer than "pairing" for a personal single-user bot.
+      dmPolicy: "allowlist",
+
+      // Your numeric Telegram user ID. Find it:
+      //   curl "https://api.telegram.org/bot<token>/getUpdates"
+      // then DM your bot once and read from.id from the response.
+      allowFrom: [
+        // 123456789,   // <-- replace with your Telegram user ID
+      ],
+
+      // Optional: show partial response as it streams.
+      streaming: "partial",
+
+      // Ack with a quick reaction while the model thinks.
+      // Remove if you find it noisy.
+    },
+  },
+
+  // --- Tools -------------------------------------------------------------------
+  // For v1 chat-only use: minimal tool access is enough.
+  // Unlock more tools (web search, exec, etc.) when you need them.
+  tools: {
+    profile: "minimal",
+  },
+
+  // --- Gateway -----------------------------------------------------------------
+  gateway: {
+    port: 18789,
+    bind: "loopback",  // local only; change to "all" + add auth for remote access
+    auth: {
+      mode: "token",
+      token: "${OPENCLAW_GATEWAY_TOKEN}",  // set a strong random token
+    },
+  },
+}
